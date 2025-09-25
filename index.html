@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ear Training: Hum & Piano Clips</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="container">
+    <h1>Ear Training Game</h1>
+    <p class="subtitle">Click a clip to listen. Then tap “Reveal answer” to see the notes.</p>
+
+    <h2>(All recordings begin on middle c, except ‘Piano 2’)</h2>
+    <p>Note* when we are referring to notes, we use lowercase letters, ie ‘c’. Upper case letters generally refer to chords (three or more notes together), ie ‘C’ or ‘E’.
+    </p>
+    <div class="controls">
+      <div class="filter">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="Hum">Hum</button>
+        <button class="chip" data-filter="Piano">Piano</button>
+      </div>
+
+      <div class="options">
+        <label class="toggle">
+          <input type="checkbox" id="autostop" checked />
+          <span>Stop other clips when one plays</span>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="trackList" class="grid"></div>
+  </main>
+
+  <footer class="container footnote">
+    <p>
+      Files are loaded from the <code>/audio</code> folder. If your filenames include spaces (e.g., <em>Hum 1.m4a</em>), this app
+      handles them automatically.
+    </p>
+  </footer>
+
+  <template id="trackCardTemplate">
+    <article class="card">
+      <div class="card-head">
+        <div class="badge"></div>
+        <h2 class="title"></h2>
+      </div>
+
+      <div class="card-body">
+        <div class="player">
+          <button class="btn play">▶︎ Play</button>
+          <button class="btn pause" hidden>⏸︎ Pause</button>
+          <button class="btn stop" title="Stop">■</button>
+          <div class="time">
+            <span class="current">0:00</span>
+            <div class="bar"><div class="bar-fill"></div></div>
+            <span class="duration">0:00</span>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <button class="btn reveal-toggle" aria-expanded="false">Reveal answer</button>
+          <div class="answer" hidden></div>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>

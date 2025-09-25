@@ -1,0 +1,84 @@
+:root{
+  --bg: #0b0c10;
+  --card: #11141a;
+  --muted: #8c97a8;
+  --text: #e8eef7;
+  --accent: #5cc8ff;
+  --chip: #1a1f29;
+  --chip-active: #273142;
+  --border: #222a36;
+  --ok: #7aff7a;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, sans-serif}
+.container{max-width:1000px;margin:0 auto;padding:16px}
+h1{margin:12px 0 6px;font-size:28px}
+.subtitle{margin:0;color:var(--muted)}
+.footnote{color:var(--muted);font-size:14px}
+
+.controls{display:flex;gap:16px;align-items:center;justify-content:space-between;margin:16px 0 8px;flex-wrap:wrap}
+.filter{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--border);background:var(--chip);color:var(--text);padding:8px 12px;border-radius:999px;cursor:pointer}
+.chip.active{background:var(--chip-active);border-color:#334055}
+.options .toggle{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px}
+
+.grid{display:grid;grid-template-columns:repeat( auto-fill, minmax(300px,1fr) );gap:16px;margin-top:8px}
+
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.2);display:flex;flex-direction:column}
+.card-head{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid var(--border)}
+.badge{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.title{margin:0;font-size:18px}
+
+.card-body{padding:12px 16px 16px;display:flex;flex-direction:column;gap:12px}
+.player{display:flex;flex-direction:column;gap:10px}
+.btn{background:#1d2430;color:var(--text);border:1px solid var(--border);padding:8px 12px;border-radius:10px;cursor:pointer}
+.btn:hover{border-color:#3a485e}
+.btn.play{background:#17334a}
+.btn.pause{background:#3b2a2a}
+.btn.stop{background:#2a2a3b}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+
+.time{display:grid;grid-template-columns:40px 1fr 40px;gap:8px;align-items:center}
+.bar{height:8px;background:#111722;border:1px solid var(--border);border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;width:0%;background:var(--accent);transition:width .1s linear}
+.current,.duration{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12px;text-align:center}
+
+.reveal{display:flex;flex-direction:column;gap:8px}
+.answer .note.ok{border-color:#2f5d3a;background:#18251b}
+.answer .note.emph{border-color:#3d3b20;background:#201f13}
+.answer .note.small{opacity:.9;font-size:.92em}
+
+@media (max-width:480px){
+  .time{grid-template-columns:36px 1fr 36px}
+}
+
+.answer{
+    border: none;
+    background: transparent;
+    padding: 0;
+    color: var(--text);
+    font-size: 1rem;
+  }
+  
+  /* Make each note inline text (no boxes) */
+  .answer .note{
+    display: inline;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: none;
+    color: inherit; /* all same colour */
+  }
+  
+  /* Optional: show commas between notes */
+  .answer .note::after{ content: ", "; }
+  .answer .note:last-child::after{ content: ""; }
+  
+  /* Neutralize old “ok/emph/small” variants */
+  .answer .note.ok,
+  .answer .note.emph,
+  .answer .note.small{
+    border: none;
+    background: none;
+    color: inherit;
+  }
